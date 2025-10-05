@@ -1,0 +1,53 @@
+SOFTWARE LICENSE AGREEMENT
+
+This Software License Agreement ("Agreement") is entered into as of January 15, 2024 ("Effective Date") between TechCorp Solutions Inc. ("Licensor") and Customer Company LLC ("Licensee").
+
+1. GRANT OF LICENSE
+
+Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the Software Product ("Software") subject to the terms and conditions of this Agreement.
+
+2. LICENSE TERM
+
+This license shall be effective for a period of one (1) year from the Effective Date, unless terminated earlier in accordance with this Agreement.
+
+3. LICENSE FEES
+
+Licensee agrees to pay Licensor a license fee of $50,000 USD annually, payable within 30 days of the Effective Date and each anniversary thereafter.
+
+4. LIMITED LIABILITY
+
+IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATED TO THIS AGREEMENT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+5. WARRANTY
+
+Licensor warrants that the Software will perform substantially in accordance with the documentation for a period of 90 days from delivery. Licensor's entire liability and Licensee's exclusive remedy shall be, at Licensor's option, either (a) return of the license fee or (b) repair or replacement of the Software.
+
+6. TERMINATION
+
+Either party may terminate this Agreement upon 30 days written notice if the other party breaches any material term and fails to cure such breach within the notice period.
+
+7. PRODUCT SALES
+
+This Agreement does not cover product sales. Any sales of additional products or services shall be subject to separate agreements.
+
+8. GOVERNING LAW
+
+This Agreement shall be governed by the laws of the State of California, without regard to its conflict of laws principles.
+
+9. ENTIRE AGREEMENT
+
+This Agreement constitutes the entire agreement between the parties and supersedes all prior or contemporaneous agreements, understandings, and communications.
+
+IN WITNESS WHEREOF, the parties have executed this Software License Agreement as of the date first above written.
+
+LICENSOR: TechCorp Solutions Inc.
+By: _______________________
+Name: John Smith
+Title: CEO
+Date: January 15, 2024
+
+LICENSEE: Customer Company LLC
+By: _______________________
+Name: Jane Doe
+Title: President
+Date: January 15, 2024

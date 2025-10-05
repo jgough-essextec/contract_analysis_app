@@ -1,0 +1,74 @@
+PROFESSIONAL SERVICES AGREEMENT
+
+This Professional Services Agreement ("Agreement") is made as of March 1, 2024, between ABC Consulting Group ("Service Provider") and XYZ Corporation ("Client").
+
+RECITALS
+
+WHEREAS, Client desires to retain Service Provider to perform certain consulting services; and
+WHEREAS, Service Provider agrees to provide such services under the terms and conditions set forth herein.
+
+NOW, THEREFORE, in consideration of the mutual covenants and agreements contained herein, the parties agree as follows:
+
+1. SERVICES
+
+Service Provider agrees to provide the following services:
+- Business process optimization consulting
+- Technology infrastructure assessment
+- Project management support
+- Strategic planning assistance
+
+2. TERM
+
+This Agreement shall commence on March 1, 2024, and continue for a period of six (6) months, unless earlier terminated as provided herein.
+
+3. COMPENSATION
+
+Client shall pay Service Provider at the rate of $200 per hour for services rendered. Payment terms are Net 30 days from invoice date.
+
+4. INDEPENDENT CONTRACTOR
+
+Service Provider is an independent contractor and not an employee of Client. Service Provider shall have no authority to bind Client to any obligation.
+
+5. CONFIDENTIALITY
+
+Both parties agree to maintain the confidentiality of any proprietary information disclosed during the term of this Agreement.
+
+6. TERMINATION
+
+This Agreement may be terminated by either party with fifteen (15) days written notice. Upon termination, Service Provider shall be compensated for all services performed up to the date of termination.
+
+7. LIMITED LIABILITY
+
+Service Provider's liability under this Agreement shall be limited to the total fees paid by Client in the three months preceding any claim.
+
+8. WARRANTY DISCLAIMER
+
+SERVICE PROVIDER MAKES NO WARRANTIES, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+9. PRODUCT SALES
+
+This Agreement specifically excludes any product sales. All services are consultative in nature.
+
+10. INDEMNIFICATION
+
+Each party agrees to indemnify and hold harmless the other party from any claims arising from their respective negligence or willful misconduct.
+
+11. GOVERNING LAW
+
+This Agreement shall be governed by the laws of the State of New York.
+
+12. ENTIRE AGREEMENT
+
+This Agreement represents the entire understanding between the parties and supersedes all prior negotiations, representations, or agreements.
+
+AGREED AND ACCEPTED:
+
+SERVICE PROVIDER:                    CLIENT:
+ABC Consulting Group                  XYZ Corporation
+
+_________________________            _________________________
+Authorized Signature                  Authorized Signature
+
+Name: _________________              Name: _________________
+Title: ________________              Title: ________________
+Date: _________________              Date: _________________

@@ -1,0 +1,76 @@
+PURCHASE AND SALES AGREEMENT
+
+Effective Date: June 15, 2024
+
+PARTIES:
+Seller: Global Manufacturing Inc. ("Seller")
+Address: 123 Industrial Way, Detroit, MI 48201
+
+Buyer: Retail Solutions Ltd. ("Buyer")
+Address: 456 Commerce Street, Chicago, IL 60601
+
+RECITALS:
+Seller desires to sell and Buyer desires to purchase certain products under the terms and conditions set forth below.
+
+AGREEMENT:
+
+1. PRODUCTS
+
+Seller agrees to sell and Buyer agrees to purchase the following products:
+- Widget Model A-100: 1,000 units at $50.00 per unit
+- Widget Model B-200: 500 units at $75.00 per unit
+- Accessories Package: 200 sets at $25.00 per set
+
+Total Purchase Price: $92,500.00
+
+2. DELIVERY TERMS
+
+Delivery shall be FOB Seller's facility. Seller shall deliver products within 30 days of receiving purchase order. Risk of loss passes to Buyer upon delivery to carrier.
+
+3. PAYMENT TERMS
+
+Payment is due within 45 days of invoice date. A 2% discount applies if payment is received within 10 days. Late payments subject to 1.5% monthly interest.
+
+4. WARRANTY
+
+Seller warrants that products will be free from defects in materials and workmanship for a period of one (1) year from delivery date. Seller's sole obligation under this warranty is to repair or replace defective products at Seller's option.
+
+5. LIMITED LIABILITY
+
+SELLER'S TOTAL LIABILITY SHALL NOT EXCEED THE PURCHASE PRICE. IN NO EVENT SHALL SELLER BE LIABLE FOR CONSEQUENTIAL, INCIDENTAL, OR SPECIAL DAMAGES.
+
+6. PRODUCT INSPECTION
+
+Buyer shall inspect products within 10 days of receipt. Any claims for defects must be made in writing within this period.
+
+7. TERMINATION
+
+This Agreement may be terminated by either party upon 30 days written notice. Buyer remains obligated for products already delivered.
+
+8. FORCE MAJEURE
+
+Neither party shall be liable for delays or failures in performance due to circumstances beyond their reasonable control.
+
+9. GOVERNING LAW
+
+This Agreement is governed by the Uniform Commercial Code as adopted in the State of Michigan.
+
+10. MODIFICATIONS
+
+Any modifications to this Agreement must be in writing and signed by both parties.
+
+11. ENTIRE AGREEMENT
+
+This document contains the entire agreement between the parties regarding the sale of products described herein.
+
+SIGNATURES:
+
+SELLER:                              BUYER:
+Global Manufacturing Inc.            Retail Solutions Ltd.
+
+_______________________             _______________________
+Signature                           Signature
+
+Name: Robert Johnson                Name: Sarah Williams
+Title: VP of Sales                  Title: Procurement Director
+Date: June 15, 2024                Date: June 15, 2024
