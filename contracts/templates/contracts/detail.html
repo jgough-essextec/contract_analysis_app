@@ -1,0 +1,369 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ contract.title }} - Contract Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contract-detail-container {
+        display: flex;
+        gap: 20px;
+        height: calc(100vh - 100px);
+    }
+
+    .contract-content {
+        flex: 1;
+        overflow-y: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .contract-sidebar {
+        width: 400px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .query-section, .default-questions, .query-history {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .query-section {
+        flex-shrink: 0;
+    }
+
+    .default-questions {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .query-history {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .document-viewer {
+        font-family: 'Times New Roman', serif;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    .document-viewer h1, .document-viewer h2, .document-viewer h3 {
+        color: #2c3e50;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    .document-viewer p {
+        margin-bottom: 10px;
+        text-align: justify;
+    }
+
+    .answer-item {
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    .answer-item:last-child {
+        border-bottom: none;
+    }
+
+    .query-item {
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .confidence-badge {
+        font-size: 0.8rem;
+        padding: 2px 8px;
+        border-radius: 12px;
+    }
+
+    .confidence-high {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .confidence-medium {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+
+    .confidence-low {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .status-pending { background-color: #e3e8ee; color: #5a6c7d; }
+    .status-processing { background-color: #fff3cd; color: #856404; }
+    .status-completed { background-color: #d4edda; color: #155724; }
+    .status-failed { background-color: #f8d7da; color: #721c24; }
+
+    #queryResponse {
+        margin-top: 20px;
+    }
+
+    .spinner-border {
+        width: 1rem;
+        height: 1rem;
+        border-width: 0.1em;
+    }
+
+    .source-chunk {
+        background-color: #f0f0f0;
+        padding: 8px;
+        margin: 5px 0;
+        border-left: 3px solid #007bff;
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>{{ contract.title }}</h1>
+    <span class="status-badge status-{{ contract.status }}">
+        {{ contract.get_status_display }}
+    </span>
+</div>
+
+<div class="contract-detail-container">
+    <!-- Left: Document Content -->
+    <div class="contract-content">
+        <div class="document-viewer">
+            {% if contract.status == 'completed' %}
+                {% if contract.formatted_content %}
+                    <!-- Render formatted content -->
+                    {% for section in contract.formatted_content.sections %}
+                        {% if section.type == 'heading' %}
+                            <h{{ section.level|default:"2" }}>{{ section.text }}</h{{ section.level|default:"2" }}>
+                        {% elif section.type == 'paragraph' %}
+                            <p>{{ section.text }}</p>
+                        {% elif section.type == 'table' %}
+                            <table class="table table-bordered">
+                                {% for row in section.rows %}
+                                    <tr>
+                                        {% for cell in row %}
+                                            <td>{{ cell }}</td>
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </table>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <!-- Fallback to raw text -->
+                    <pre style="white-space: pre-wrap;">{{ contract.raw_text }}</pre>
+                {% endif %}
+            {% elif contract.status == 'processing' %}
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Processing...</span>
+                    </div>
+                    <p class="mt-3">Document is being processed. This page will refresh automatically.</p>
+                </div>
+            {% elif contract.status == 'failed' %}
+                <div class="alert alert-danger">
+                    <h4 class="alert-heading">Processing Failed</h4>
+                    <p>There was an error processing this document. Please try uploading it again.</p>
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    Document is pending processing.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Right: Query Interface -->
+    <div class="contract-sidebar">
+        <!-- Query Section -->
+        <div class="query-section">
+            <h3>Ask a Question</h3>
+            {% if contract.status == 'completed' %}
+                <form id="queryForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <textarea class="form-control" id="questionInput" rows="3"
+                                  placeholder="Ask a question about this contract..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" id="submitBtn">
+                        <span id="submitText">Ask Question</span>
+                        <span id="submitSpinner" class="spinner-border ms-2" style="display: none;"></span>
+                    </button>
+                </form>
+                <div id="queryResponse"></div>
+            {% else %}
+                <p class="text-muted">Queries are available once the document is processed.</p>
+            {% endif %}
+        </div>
+
+        <!-- Default Questions -->
+        <div class="default-questions">
+            <h4>Standard Questions</h4>
+            {% if answers %}
+                {% for answer in answers %}
+                    <div class="answer-item">
+                        <h6>{{ answer.question_template.question_text }}</h6>
+                        <p class="mb-1">{{ answer.answer_text }}</p>
+                        {% if answer.confidence_score %}
+                            <span class="confidence-badge {% if answer.confidence_score >= 0.8 %}confidence-high{% elif answer.confidence_score >= 0.5 %}confidence-medium{% else %}confidence-low{% endif %}">
+                                Confidence: {{ answer.confidence_score|floatformat:2 }}
+                            </span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">No answers available yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Query History -->
+        <div class="query-history">
+            <h4>Recent Queries</h4>
+            <div id="queryHistoryContainer">
+                {% for query in query_history %}
+                    <div class="query-item">
+                        <strong>Q:</strong> {{ query.question }}<br>
+                        <strong>A:</strong> {{ query.answer }}
+                        <small class="text-muted d-block mt-1">
+                            {{ query.created_at|date:"Y-m-d H:i" }}
+                        </small>
+                    </div>
+                {% empty %}
+                    <p class="text-muted" id="noQueriesText">No queries yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Auto-refresh for processing status
+    {% if contract.status == 'processing' %}
+    function checkProcessingStatus() {
+        fetch('{% url "contracts:processing_status" contract.id %}')
+            .then(response => response.json())
+            .then(data => {
+                if (data.is_complete || data.is_failed) {
+                    location.reload();
+                }
+            });
+    }
+
+    // Check every 3 seconds
+    setInterval(checkProcessingStatus, 3000);
+    {% endif %}
+
+    // Query form handling
+    {% if contract.status == 'completed' %}
+    document.getElementById('queryForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const questionInput = document.getElementById('questionInput');
+        const question = questionInput.value.trim();
+
+        if (!question) {
+            alert('Please enter a question');
+            return;
+        }
+
+        // Disable form
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        document.getElementById('submitText').style.display = 'none';
+        document.getElementById('submitSpinner').style.display = 'inline-block';
+
+        // Clear previous response
+        document.getElementById('queryResponse').innerHTML = '';
+
+        try {
+            const response = await fetch('{% url "contracts:query_contract" contract.id %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify({ question: question })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Display answer
+                const responseDiv = document.getElementById('queryResponse');
+                responseDiv.innerHTML = `
+                    <div class="alert alert-success mt-3">
+                        <h6>Answer:</h6>
+                        <p>${data.data.answer}</p>
+                        ${data.data.confidence ? `
+                            <span class="confidence-badge ${
+                                data.data.confidence >= 0.8 ? 'confidence-high' :
+                                data.data.confidence >= 0.5 ? 'confidence-medium' : 'confidence-low'
+                            }">
+                                Confidence: ${(data.data.confidence * 100).toFixed(0)}%
+                            </span>
+                        ` : ''}
+                    </div>
+                `;
+
+                // Add to query history
+                const historyContainer = document.getElementById('queryHistoryContainer');
+                const noQueriesText = document.getElementById('noQueriesText');
+                if (noQueriesText) {
+                    noQueriesText.remove();
+                }
+
+                const queryItem = document.createElement('div');
+                queryItem.className = 'query-item';
+                queryItem.innerHTML = `
+                    <strong>Q:</strong> ${question}<br>
+                    <strong>A:</strong> ${data.data.answer}
+                    <small class="text-muted d-block mt-1">Just now</small>
+                `;
+                historyContainer.insertBefore(queryItem, historyContainer.firstChild);
+
+                // Clear input
+                questionInput.value = '';
+            } else {
+                document.getElementById('queryResponse').innerHTML = `
+                    <div class="alert alert-danger mt-3">
+                        Error: ${data.error || 'Failed to process question'}
+                    </div>
+                `;
+            }
+        } catch (error) {
+            document.getElementById('queryResponse').innerHTML = `
+                <div class="alert alert-danger mt-3">
+                    Error: Failed to connect to server
+                </div>
+            `;
+        } finally {
+            // Re-enable form
+            submitBtn.disabled = false;
+            document.getElementById('submitText').style.display = 'inline';
+            document.getElementById('submitSpinner').style.display = 'none';
+        }
+    });
+    {% endif %}
+</script>
+{% endblock %}

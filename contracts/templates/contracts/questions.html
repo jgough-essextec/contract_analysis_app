@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Questions - Contract Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Question Templates</h1>
+    <a href="{% url 'contracts:add_question' %}" class="btn btn-primary">Add New Question</a>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <p class="text-muted">
+                    These questions are automatically applied to all uploaded contracts.
+                    You can reorder, edit, or deactivate questions as needed.
+                </p>
+
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">Order</th>
+                                <th>Question</th>
+                                <th style="width: 100px;">Status</th>
+                                <th style="width: 150px;">Created</th>
+                                <th style="width: 150px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for question in questions %}
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ question.order }}</span>
+                                    </td>
+                                    <td>{{ question.question_text }}</td>
+                                    <td>
+                                        {% if question.is_active %}
+                                            <span class="badge bg-success">Active</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Inactive</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ question.created_at|date:"Y-m-d" }}</td>
+                                    <td>
+                                        <a href="{% url 'contracts:edit_question' question.id %}"
+                                           class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <a href="{% url 'contracts:delete_question' question.id %}"
+                                           class="btn btn-sm btn-outline-danger">Delete</a>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">
+                                        <p class="mb-0">No questions have been created yet.</p>
+                                        <a href="{% url 'contracts:add_question' %}" class="btn btn-primary mt-2">
+                                            Add First Question
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <h5 class="alert-heading">How Question Templates Work</h5>
+            <p class="mb-0">
+                When you add a new question template:
+                <ul class="mb-0">
+                    <li>It will be automatically applied to all existing processed contracts</li>
+                    <li>All future uploaded contracts will include answers to this question</li>
+                    <li>Questions are answered using AI-powered analysis of the contract content</li>
+                    <li>You can deactivate questions without deleting them to preserve historical data</li>
+                </ul>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

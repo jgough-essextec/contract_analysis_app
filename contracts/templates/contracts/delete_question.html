@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Question - Contract Management{% endblock %}
+
+{% block content %}
+<h1>Delete Question Template</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h5 class="card-title text-danger">Confirm Deletion</h5>
+
+                <div class="alert alert-warning">
+                    <strong>Warning:</strong> This action cannot be undone.
+                </div>
+
+                <p><strong>Question:</strong></p>
+                <p class="lead">{{ question.question_text }}</p>
+
+                <p class="text-muted">
+                    Created: {{ question.created_at|date:"F d, Y" }}<br>
+                    Total Answers: {{ question.contractanswer_set.count }}
+                </p>
+
+                {% if question.contractanswer_set.count > 0 %}
+                    <div class="alert alert-info">
+                        <strong>Note:</strong> Deleting this question will also delete
+                        {{ question.contractanswer_set.count }} answer{{ question.contractanswer_set.count|pluralize }}
+                        from contracts.
+                    </div>
+                {% endif %}
+
+                <form method="post" class="mt-4">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Delete Question</button>
+                        <a href="{% url 'contracts:question_list' %}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Alternative Options</h5>
+                <p>Instead of deleting, you might want to:</p>
+                <ul>
+                    <li>
+                        <strong>Deactivate the question:</strong> This preserves historical data
+                        while preventing the question from being applied to new contracts.
+                    </li>
+                    <li>
+                        <strong>Edit the question:</strong> Modify the text or order instead
+                        of removing it completely.
+                    </li>
+                </ul>
+                <a href="{% url 'contracts:edit_question' question.id %}" class="btn btn-primary">
+                    Edit Question Instead
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
