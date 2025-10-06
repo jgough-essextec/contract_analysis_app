@@ -41,8 +41,17 @@ class ContractUploadForm(forms.ModelForm):
         allowed_types = {
             'application/pdf': ['.pdf'],
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'],
-            'text/plain': ['.txt']
+            'text/plain': ['.txt'],
+            'application/octet-stream': ['.pdf', '.docx', '.txt']  # Generic binary type
         }
+
+        # Get file extension
+        ext = os.path.splitext(file.name)[1].lower()
+        allowed_extensions = ['.pdf', '.docx', '.txt']
+
+        # First check if extension is valid
+        if ext not in allowed_extensions:
+            raise ValidationError(f'Invalid file extension {ext}. Allowed types: PDF, DOCX, TXT')
 
         # Read first chunk for magic number detection
         file_chunk = file.read(1024)
@@ -51,13 +60,18 @@ class ContractUploadForm(forms.ModelForm):
         mime = magic.Magic(mime=True)
         detected_type = mime.from_buffer(file_chunk)
 
+        # If detected type is not in allowed types, but extension is valid, we'll accept it
         if detected_type not in allowed_types:
-            raise ValidationError(f'Unsupported file type: {detected_type}. Allowed types: PDF, DOCX, TXT')
-
-        # Also check file extension
-        ext = os.path.splitext(file.name)[1].lower()
-        if ext not in allowed_types[detected_type]:
-            raise ValidationError(f'File extension {ext} does not match detected type {detected_type}')
+            # For DOCX files that are detected as application/octet-stream or other generic types
+            if ext in allowed_extensions:
+                # Trust the file extension for these cases
+                pass
+            else:
+                raise ValidationError(f'Unsupported file type: {detected_type}. Allowed types: PDF, DOCX, TXT')
+        else:
+            # Verify extension matches the detected type
+            if ext not in allowed_types[detected_type]:
+                raise ValidationError(f'File extension {ext} does not match detected type {detected_type}')
 
         return file
 
@@ -74,7 +88,19 @@ class ContractUploadForm(forms.ModelForm):
             file_chunk = file.read(1024)
             file.seek(0)
             mime = magic.Magic(mime=True)
-            contract.mime_type = mime.from_buffer(file_chunk)
+            detected_type = mime.from_buffer(file_chunk)
+
+            # If we get a generic type, determine MIME type from extension
+            ext = os.path.splitext(file.name)[1].lower()
+            if detected_type == 'application/octet-stream':
+                mime_map = {
+                    '.pdf': 'application/pdf',
+                    '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    '.txt': 'text/plain'
+                }
+                contract.mime_type = mime_map.get(ext, detected_type)
+            else:
+                contract.mime_type = detected_type
 
         if commit:
             contract.save()

@@ -9,7 +9,6 @@ import psycopg2
 import redis
 from pymilvus import connections, utility
 from dotenv import load_dotenv
-import requests
 
 # Load environment variables
 load_dotenv()

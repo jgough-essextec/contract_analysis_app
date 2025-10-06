@@ -81,12 +81,21 @@ WSGI_APPLICATION = 'contract_manager.wsgi.application'
 
 import dj_database_url
 
-DATABASES = {
-    'default': dj_database_url.parse(
-        os.getenv('DATABASE_URL', 'postgresql://postgres:postgres@localhost:5432/contract_db'),
-        conn_max_age=600
-    )
-}
+# Use SQLite if PostgreSQL is not available
+if os.getenv('USE_SQLITE', 'False') == 'True':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+else:
+    DATABASES = {
+        'default': dj_database_url.parse(
+            os.getenv('DATABASE_URL', 'postgresql://postgres:postgres@localhost:5432/contract_db'),
+            conn_max_age=600
+        )
+    }
 
 
 # Password validation
